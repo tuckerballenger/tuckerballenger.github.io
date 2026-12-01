@@ -4,14 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tucker Ballenger | Mechanical Engineering Portfolio</title>
-  <meta name="description" content="Portfolio of Tucker Ballenger, a Mechanical Engineering freshman at the University of Michigan interested in product design and automotive.">
+  <meta name="description" content="Portfolio of Tucker Ballenger, a Mechanical Engineering student at the University of Michigan interested in product design and automotive.">
   <style>
     :root {
-      --cream: #f7f1e8;
-      --cream-dark: #ece2d1;
-      --brown: #3b2a20;
-      --brown-mid: #6b4226;
-      --line: #d8c9b2;
+      --cream: #f6eee0;
+      --cream-dark: #ebdfca;
+      --brown: #35231a;
+      --brown-mid: #6a4327;
+      --line: #d6c5aa;
+      --sidebar-w: 290px;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -20,194 +21,180 @@
       background: var(--cream);
       color: var(--brown);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      line-height: 1.7;
       font-size: 1.05rem;
+      line-height: 1.7;
     }
     h1, h2, h3 {
       font-family: Georgia, "Times New Roman", serif;
       font-weight: normal;
       line-height: 1.2;
-      margin: 0 0 0.6rem;
+      margin: 0;
     }
     a { color: var(--brown-mid); }
-    a:focus-visible, .button:focus-visible {
-      outline: 3px solid var(--brown);
+    a:focus-visible {
+      outline: 3px solid var(--brown-mid);
       outline-offset: 3px;
     }
-    .skip {
-      position: absolute;
-      left: -999px;
+
+    /* ---------- Sidebar ---------- */
+    .sidebar {
+      position: fixed;
       top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
       background: var(--brown);
       color: var(--cream);
-      padding: 0.6rem 1rem;
+      padding: 2.2rem 1.8rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
     }
-    .skip:focus { left: 0; z-index: 10; }
+    .sidebar a { color: var(--cream); }
+    .sidebar a:focus-visible { outline-color: var(--cream); }
+    .headshot {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: 50% 40%;
+      border: 3px solid var(--cream);
+      display: block;
+      margin-bottom: 1.3rem;
+    }
+    .sidebar .name { font-size: 1.7rem; margin-bottom: 0.3rem; }
+    .sidebar .role { margin: 0; font-size: 0.95rem; line-height: 1.5; color: var(--cream-dark); }
+    .sidebar nav { margin-top: 2rem; border-top: 1px solid rgba(246, 238, 224, 0.3); padding-top: 1.2rem; }
+    .sidebar nav ul { list-style: none; margin: 0; padding: 0; }
+    .sidebar nav a {
+      display: block;
+      padding: 0.45rem 0;
+      text-decoration: none;
+      border-left: 3px solid transparent;
+      padding-left: 0.8rem;
+      margin-left: -0.8rem;
+    }
+    .sidebar nav a:hover { border-left-color: var(--cream); }
 
-    header.site {
+    /* ---------- Main ---------- */
+    main {
+      margin-left: var(--sidebar-w);
+      padding: 3.5rem 3.5rem 2rem;
+      max-width: calc(var(--sidebar-w) + 1000px);
+    }
+    .intro { padding-bottom: 2.5rem; border-bottom: 1px solid var(--line); }
+    .intro p { margin: 0; max-width: 36rem; }
+    .intro .headline {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+      line-height: 1.2;
+      max-width: 30rem;
+      margin-bottom: 1rem;
+    }
+
+    section { padding: 2.5rem 0; border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
+    section:last-of-type { border-bottom: none; }
+    section h2 { font-size: 1.6rem; margin-bottom: 1rem; }
+    section p { margin: 0 0 1rem; max-width: 38rem; }
+    section p:last-child { margin-bottom: 0; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 3rem;
       border-bottom: 1px solid var(--line);
-      background: var(--cream);
-      position: sticky;
-      top: 0;
-      z-index: 5;
     }
-    .bar {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 0.8rem 1.25rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem 1.5rem;
-    }
-    .logo {
-      font-family: Georgia, serif;
-      font-size: 1.15rem;
-      color: var(--brown);
-      text-decoration: none;
-    }
-    nav ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.3rem 1.2rem;
-    }
-    nav a {
-      color: var(--brown);
-      text-decoration: none;
-      font-size: 0.95rem;
-      padding: 0.2rem 0;
-      border-bottom: 2px solid transparent;
-    }
-    nav a:hover { border-bottom-color: var(--brown-mid); }
+    .two-col section { border-bottom: none; }
 
-    main, .hero-inner, footer .inner {
-      max-width: 860px;
-      margin: 0 auto;
-      padding-left: 1.25rem;
-      padding-right: 1.25rem;
-    }
-    .hero { padding: 4.5rem 0 3.5rem; }
-    .eyebrow {
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      font-size: 0.85rem;
-      color: var(--brown-mid);
-      margin: 0 0 1rem;
-      font-weight: 600;
-    }
-    .hero h1 { font-size: clamp(2.4rem, 8vw, 4rem); margin-bottom: 1rem; }
-    .hero p.lead { font-size: 1.2rem; max-width: 36rem; margin: 0 0 1.8rem; }
-    .buttons { display: flex; flex-wrap: wrap; gap: 0.8rem; }
-    .button {
-      display: inline-block;
-      padding: 0.7rem 1.3rem;
-      border-radius: 999px;
-      text-decoration: none;
-      font-weight: 600;
-      border: 2px solid var(--brown);
-    }
-    .button.primary { background: var(--brown); color: var(--cream); }
-    .button.secondary { background: transparent; color: var(--brown); }
-    .button:hover { background: var(--brown-mid); border-color: var(--brown-mid); color: var(--cream); }
+    .item h3 { font-size: 1.2rem; margin-bottom: 0.2rem; }
+    .item .role { color: var(--brown-mid); font-weight: 600; margin-bottom: 0.7rem; }
 
-    section { padding: 3rem 0; border-top: 1px solid var(--line); scroll-margin-top: 4rem; }
-    section h2 { font-size: 1.9rem; margin-bottom: 1.2rem; }
-    section p { max-width: 40rem; margin: 0 0 1rem; }
-
-    .card {
-      background: var(--cream-dark);
-      border-radius: 12px;
-      padding: 1.5rem;
-      max-width: 40rem;
-    }
-    .card h3 { font-size: 1.3rem; }
-    .card p { margin-bottom: 0; }
-    .card .role { color: var(--brown-mid); font-weight: 600; margin-bottom: 0.6rem; }
-
-    .tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
-    .tags li {
+    .skills { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .skills li {
       background: var(--cream-dark);
       border: 1px solid var(--line);
-      padding: 0.4rem 1rem;
+      padding: 0.35rem 1rem;
       border-radius: 999px;
     }
 
     .contact-list { list-style: none; padding: 0; margin: 0; }
-    .contact-list li { margin-bottom: 0.6rem; }
-    .contact-list strong { display: inline-block; min-width: 6rem; }
+    .contact-list li { margin-bottom: 0.5rem; }
+    .contact-list strong { display: inline-block; min-width: 5.5rem; }
 
-    footer { border-top: 1px solid var(--line); padding: 2rem 0; font-size: 0.9rem; }
+    footer { padding: 1.5rem 0 0; font-size: 0.9rem; }
 
-    @media (max-width: 520px) {
-      .hero { padding: 3rem 0 2.5rem; }
-      .bar { justify-content: center; text-align: center; }
-      nav ul { justify-content: center; }
+    /* ---------- Tablet and phone ---------- */
+    @media (max-width: 860px) {
+      .sidebar {
+        position: static;
+        width: 100%;
+        padding: 1.8rem 1.25rem 1.2rem;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .headshot { width: 130px; height: 130px; }
+      .sidebar nav { margin-top: 1.2rem; width: 100%; }
+      .sidebar nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.2rem; }
+      .sidebar nav a { border-left: none; margin-left: 0; padding: 0.4rem 0; border-bottom: 2px solid transparent; }
+      .sidebar nav a:hover { border-bottom-color: var(--cream); }
+      main { margin-left: 0; padding: 2rem 1.25rem 1.5rem; }
+      .two-col { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <a class="skip" href="#about">Skip to content</a>
 
-  <header class="site">
-    <div class="bar">
-      <a class="logo" href="#top">Tucker Ballenger</a>
-      <nav aria-label="Main">
-        <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <div class="hero" id="top">
-    <div class="hero-inner">
-      <p class="eyebrow">University of Michigan · Mechanical Engineering</p>
-      <h1>Hi, I'm Tucker.</h1>
-      <p class="lead">I'm a freshman at the University of Michigan studying Mechanical Engineering. I'm interested in product design and the automotive world.</p>
-      <div class="buttons">
-        <a class="button primary" href="#contact">Get in touch</a>
-        <a class="button secondary" href="#projects">See my work</a>
-      </div>
-    </div>
-  </div>
+  <aside class="sidebar">
+    <img class="headshot" src="headshot.jpg" alt="Headshot of Tucker Ballenger">
+    <h1 class="name">Tucker Ballenger</h1>
+    <p class="role">Mechanical Engineering<br>University of Michigan</p>
+    <nav aria-label="Table of contents">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </aside>
 
   <main>
+    <div class="intro">
+      <p class="headline">Mechanical Engineering student focused on product design and the automotive industry.</p>
+      <p>I'm a freshman at the University of Michigan. I'm driven, hands-on, and always looking for the next thing to learn and build.</p>
+    </div>
+
     <section id="about">
-      <h2>About me</h2>
-      <p>I'm a very passionate, proactive person and a bit of a jack of all trades. I like jumping in, learning how things work, and getting involved.</p>
+      <h2>About</h2>
+      <p>I'm a passionate, proactive person and a jack of all trades. I like getting involved, taking initiative, and figuring out how things work.</p>
       <p>Outside of class, I run a YouTube channel, play guitar, work out, and play sports with friends.</p>
-      <p>I'm studying Mechanical Engineering because I want to work in product design, especially in the automotive industry.</p>
     </section>
 
-    <section id="experience">
-      <h2>Experience &amp; leadership</h2>
-      <div class="card">
-        <h3>STEM National Honor Society</h3>
-        <p class="role">President · High School</p>
-        <p>I led our chapter meetings and planned field trips and events for members.</p>
-      </div>
-    </section>
+    <div class="two-col">
+      <section id="experience">
+        <h2>Experience</h2>
+        <div class="item">
+          <h3>STEM National Honor Society</h3>
+          <p class="role">President, High School</p>
+          <p>Led chapter meetings and planned field trips and events for members.</p>
+        </div>
+      </section>
 
-    <section id="projects">
-      <h2>Projects &amp; highlights</h2>
-      <div class="card">
-        <h3>FIRST Robotics Competition</h3>
-        <p class="role">Design Lead and Manufacturing Lead · High School Robotics Team</p>
-        <p>I served as both Design Lead and Manufacturing Lead on my high school robotics team. Our team qualified for the World Championships three years in a row.</p>
-      </div>
-    </section>
+      <section id="projects">
+        <h2>Projects</h2>
+        <div class="item">
+          <h3>FIRST Robotics Competition</h3>
+          <p class="role">Design Lead and Manufacturing Lead</p>
+          <p>Served as both Design Lead and Manufacturing Lead on my high school robotics team. We qualified for the World Championships three years in a row.</p>
+        </div>
+      </section>
+    </div>
 
     <section id="skills">
       <h2>Skills</h2>
-      <ul class="tags">
+      <ul class="skills">
         <li>Public Speaking</li>
         <li>Tutoring</li>
         <li>Intermediate Spanish</li>
@@ -216,19 +203,15 @@
 
     <section id="contact">
       <h2>Contact</h2>
-      <p>The best way to reach me is by email. You can also find me on LinkedIn and YouTube.</p>
       <ul class="contact-list">
         <li><strong>Email</strong> <a href="mailto:tuckeraballenger@gmail.com">tuckeraballenger@gmail.com</a></li>
         <li><strong>LinkedIn</strong> <a href="https://www.linkedin.com/in/tucker-ballenger-b13959374" target="_blank" rel="noopener noreferrer">linkedin.com/in/tucker-ballenger</a></li>
         <li><strong>YouTube</strong> <a href="https://www.youtube.com/@TuckerBallenger" target="_blank" rel="noopener noreferrer">youtube.com/@TuckerBallenger</a></li>
       </ul>
     </section>
+
+    <footer>© Tucker Ballenger</footer>
   </main>
 
-  <footer>
-    <div class="inner">
-      <p>© Tucker Ballenger</p>
-    </div>
-  </footer>
 </body>
 </html>
